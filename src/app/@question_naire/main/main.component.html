@@ -1,0 +1,58 @@
+<div class="background_">
+
+  <div class="account_">
+
+  </div>
+
+  <div class="search_">
+    <div class="name_">
+      Account:&nbsp;
+    </div>
+    <div class="role_">
+      Role:&nbsp;Manager
+    </div>
+    <input class="search_text" type="text" placeholder="輸入">
+    <div class="from_">
+      From:&nbsp;
+    </div>
+    <mat-form-field class="search_date_from">
+      <mat-label>選擇開始日期</mat-label>
+      <input matInput [matDatepicker]="picker_from">
+      <mat-datepicker-toggle matIconSuffix [for]="picker_from"></mat-datepicker-toggle>
+      <mat-datepicker #picker_from></mat-datepicker>
+    </mat-form-field>
+
+    <div class="to_">
+      To:&nbsp;
+    </div>
+
+    <mat-form-field class="search_date_end">
+      <mat-label>選擇結束日期</mat-label>
+      <input matInput [matDatepicker]="picker_end">
+      <mat-datepicker-toggle matIconSuffix [for]="picker_end"></mat-datepicker-toggle>
+      <mat-datepicker #picker_end></mat-datepicker>
+    </mat-form-field>
+
+    <button class="new_button" (click)="goNew()" title="新增">
+      <img class="new_img" src="assets/images/new.png">
+    </button>
+    <button class="search_button" title="搜尋">
+      <img class="search_img" src="assets/images/search.png">
+    </button>
+    <button class="logout_button" title="登出" (click)="logout()">
+      <img class="logout_img" src="assets/images/logout.png">
+    </button>
+  </div>
+
+  <div class="container">
+
+    <div class="list_title">問卷列表</div>
+    <div *ngIf="question_db.length == 0">尚無問卷資料</div>
+    <div *ngFor="let q of question_db" class="q_box">
+      {{ q.title }} (建立者: {{ q.account_ }})
+      <button class="revise_" (click)="reviseQuestion(q.title)">修改</button>
+      <button class="delete_">刪除</button>
+    </div>
+  </div>
+
+</div>

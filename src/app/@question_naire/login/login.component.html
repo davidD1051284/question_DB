@@ -1,0 +1,41 @@
+<div class="background_">
+  <img class="login_img" src="assets/images/login.png">
+  <div class="login_">
+    <h1 class="login_title">{{mode02}}</h1>
+    <label class="account_">帳號&nbsp;</label>
+    <input class="account_content" type="text" [(ngModel)]="account">
+    <br/>
+    <br/>
+    <label class="password_">密碼&nbsp;</label>
+    <input class="password_content" type="password" [(ngModel)]="password">
+    <br/>
+    <br/>
+    <mat-radio-group aria-label="Select an option" [(ngModel)]="mode" (change)="change($event)" class="radio_group_">
+      <mat-radio-button value="user">使用者</mat-radio-button>
+      <mat-radio-button value="manage">管理員</mat-radio-button>
+    </mat-radio-group>
+    <br/>
+    <div *ngIf="mode02 == '登入'" class="login_box">
+      <button class="login_button" (click)="goNew()">
+        <div class="login_text">登入</div>
+      </button>
+    </div>
+    <div *ngIf="mode02 == '註冊'" class="register_box" (click)="register()">
+      <button class="register_button">
+        <div class="register_text">註冊</div>
+      </button>
+    </div>
+
+    <br/>
+    <mat-radio-group aria-label="Select an option" [(ngModel)]="mode02" (change)="change($event)" class="radio_group_">
+      <mat-radio-button value="登入" checked>登入</mat-radio-button>
+      <mat-radio-button value="註冊">註冊</mat-radio-button>
+    </mat-radio-group>
+  </div>
+
+  <!-- <P>{{mode}}</P> -->
+
+</div>
+
+
+

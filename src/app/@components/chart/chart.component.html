@@ -1,0 +1,6 @@
+<p>chart works!</p>
+<!-- <canvas id="chart"></canvas> -->
+
+@for(chartimg of chartArr; track $index){
+  <canvas [id]="chartimg.id"></canvas>
+}

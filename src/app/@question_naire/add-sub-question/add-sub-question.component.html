@@ -1,0 +1,61 @@
+<div class="background02_">
+  <div class="content_title">
+    <div class="title_">輸入標題:</div>
+    <input class="text_" type="text" placeholder="輸入標題" [(ngModel)]="title">
+  </div>
+</div>
+
+<div *ngFor="let q of questions; let i = index" class="box">
+  <div class="background_">
+
+    <div class="content_">
+      <div class="title_">新增問題:</div>
+      <input type="radio" name="choose_type{{i}}" [(ngModel)]="q.type" value="single_ans" class="single" checked> 單選
+      <input type="radio" name="choose_type{{i}}" [(ngModel)]="q.type" value="multi_ans" class="multiple"> 多選
+      <input type="radio" name="choose_type{{i}}" [(ngModel)]="q.type" value="text_ans" class="text_ans"> 文字
+      <button class="delete_" (click)="removeDiv(i)">刪除</button>
+      <br/>
+      <br/>
+      <input class="text_" type="text" placeholder="輸入問題" [(ngModel)]="q.title">
+      <div *ngIf="q.type == 'single_ans'">
+        <div *ngFor="let c of q.single_choice; let i2 = index">
+          <br/>
+          <input type="radio" class="radio_" [(ngModel)]="c.checked">
+          <input type="text" class="choice_content" [(ngModel)]="c.title">
+          <button class="delete_choice" (click)="remove_single_Choice(i,i2)">刪除</button>
+        </div>
+        <br/>
+        <button class="add_multi_choice_" (click)="add_single_choice(i)">新增選項</button>
+      </div>
+      <div *ngIf="q.type != 'single_ans'">
+      </div>
+
+      <div *ngIf="q.type == 'multi_ans'">
+        <div *ngFor="let c of q.multi_choice; let i2 = index">
+          <br/>
+          <input type="checkbox" class="checkbox_" [(ngModel)]="c.checked">
+          <input type="text" class="choice_content" [(ngModel)]="c.title">
+          <button class="delete_choice" (click)="remove_multi_Choice(i,i2)">刪除</button>
+          <p>{{c.checked? c.title:''}}</p>
+        </div>
+        <br/>
+        <button class="add_multi_choice_" (click)="add_multi_choice(i)">新增選項</button>
+      </div>
+      <div *ngIf="q.type != 'multi_ans'">
+      </div>
+
+      <div *ngIf="q.type == 'text_ans'">
+        <br/>
+        <textarea class="text_ans_"></textarea>
+      </div>
+      <div *ngIf="q.type != 'text_ans'">
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<button class="cancel" (click)="cancel()">取消</button>
+<button class="new" (click)="addDiv()">新增問題</button>
+<button class="save" (click)="save()">存取</button>
+<button class="add">發布</button>
